@@ -9,9 +9,13 @@ import org.lwjgl.glfw.GLFW;
 
 public class MyCheatClient implements ClientModInitializer {
     public static KeyBinding openMenuKey;
+    public static ClickGUI clickGUI;
 
     @Override
     public void onInitializeClient() {
+        clickGUI = new ClickGUI();
+        
+        // Открытие меню на Right Shift
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.mycheat.open_menu",
                 InputUtil.Type.KEYSYM,
@@ -21,7 +25,7 @@ public class MyCheatClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (openMenuKey.wasPressed() && client.currentScreen == null) {
-                // Пока меню не готово, здесь пусто. Скоро добавим.
+                client.setScreen(clickGUI);
             }
         });
     }
