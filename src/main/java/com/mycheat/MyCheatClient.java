@@ -17,6 +17,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.ShapeRenderer; // <-- Важный импорт
 import org.lwjgl.glfw.GLFW;
 
 public class MyCheatClient implements ClientModInitializer {
@@ -40,7 +41,7 @@ public class MyCheatClient implements ClientModInitializer {
             }
         });
 
-        // --- ЛОГИКА ОТРИСОВКИ BOX ESP ---
+        // --- ОТРИСОВКА BOX ESP (ИСПРАВЛЕНО) ---
         WorldRenderEvents.AFTER_ENTITIES.register(context -> {
             if (!ClickGUI.espEnabled) return;
             
@@ -54,16 +55,13 @@ public class MyCheatClient implements ClientModInitializer {
             VertexConsumer vertexConsumer = immediate.getBuffer(RenderLayer.getLines());
 
             matrices.push();
-            // Сдвигаем матрицу в мировые координаты
             matrices.translate(-camPos.x, -camPos.y, -camPos.z);
 
             for (Entity entity : client.world.getEntities()) {
-                // Рисуем только для игроков (не для мобов и не для себя)
                 if (entity instanceof PlayerEntity && entity != client.player && entity.isAlive()) {
-                    Box box = entity.getBoundingBox().expand(0.1); // Чуть увеличиваем коробку
-                    
-                    // Рисуем красный контур
-                    drawBox(matrices, vertexConsumer, box, 1.0f, 0.0f, 0.0f, 1.0f); 
+                    Box box = entity.getBoundingBox().expand(0.1);
+                    // Используем встроенный метод игры — он надежный и не крашит
+                    ShapeRenderer.renderLineBox(matrices, vertexConsumer, box, 1.0f, 0.0f, 0.0f, 1.0f);
                 }
             }
             matrices.pop();
@@ -82,45 +80,5 @@ public class MyCheatClient implements ClientModInitializer {
                 }
             }
         });
-    }
-
-    // Метод для ручной отрисовки 3D-коробки
-    private static void drawBox(MatrixStack matrices, VertexConsumer vertexConsumer, Box box, float r, float g, float b, float a) {
-        float x1 = (float) box.minX;
-        float y1 = (float) box.minY;
-        float z1 = (float) box.minZ;
-        float x2 = (float) box.maxX;
-        float y2 = (float) box.maxY;
-        float z2 = (float) box.maxZ;
-
-        // Нижняя часть
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y1, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y1, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y1, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y1, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y1, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y1, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y1, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y1, z1).color(r, g, b, a).next();
-
-        // Верхняя часть
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y2, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y2, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y2, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y2, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y2, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y2, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y2, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y2, z1).color(r, g, b, a).next();
-
-        // Вертикальные линии
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y1, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y2, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y1, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y2, z1).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y1, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x2, y2, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y1, z2).color(r, g, b, a).next();
-        vertexConsumer.vertex(matrices.peek().getPositionMatrix(), x1, y2, z2).color(r, g, b, a).next();
     }
 }
