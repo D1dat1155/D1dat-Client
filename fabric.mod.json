@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "mycheat",
+  "version": "1.0.0",
+  "name": "My Custom Cheat",
+  "description": "Мой чит для Fabric 1.21.1",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mycheat.MyCheatClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
