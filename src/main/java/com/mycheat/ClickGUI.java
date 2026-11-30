@@ -16,7 +16,6 @@ public class ClickGUI extends Screen {
     private int selectedTab = 0;
     private final List<String> tabs = List.of("Combat", "Movement", "Render", "Misc", "Player");
     
-    // НАШИ МОДУЛИ (Они теперь публичные, чтобы главный код их видел)
     public static boolean watermarkEnabled = true;
     public static boolean espEnabled = false;
     public static boolean autoSprintEnabled = false;
@@ -57,12 +56,10 @@ public class ClickGUI extends Screen {
         context.drawTextWithShadow(this.textRenderer, tabs.get(selectedTab), contentX + 15, startY + 12, COLOR_TEXT);
         context.drawHorizontalLine(contentX + 15, contentX + contentWidth - 15, startY + 25, 0xFF444444);
 
-        // ВКЛАДКА RENDER (Индекс 2)
         if (selectedTab == 2) { 
             drawToggle(context, "Watermark", contentX + 15, startY + 40, watermarkEnabled);
-            drawToggle(context, "Glow ESP", contentX + 15, startY + 70, espEnabled);
+            drawToggle(context, "Box ESP", contentX + 15, startY + 70, espEnabled);
         } 
-        // ВКЛАДКА MOVEMENT (Индекс 1)
         else if (selectedTab == 1) {
             drawToggle(context, "AutoSprint", contentX + 15, startY + 40, autoSprintEnabled);
         }
@@ -105,18 +102,16 @@ public class ClickGUI extends Screen {
                 return true;
             }
 
-            // Клики по кнопкам во вкладке RENDER
             if (selectedTab == 2) {
                 if (mouseX >= contentX + 245 && mouseX <= contentX + 275 && mouseY >= startY + 40 && mouseY <= startY + 54) {
                     watermarkEnabled = !watermarkEnabled;
                     return true;
                 }
                 if (mouseX >= contentX + 245 && mouseX <= contentX + 275 && mouseY >= startY + 70 && mouseY <= startY + 84) {
-                    espEnabled = !espEnabled; // Включаем/выключаем ESP
+                    espEnabled = !espEnabled;
                     return true;
                 }
             }
-            // Клики во вкладке MOVEMENT
             else if (selectedTab == 1) {
                 if (mouseX >= contentX + 245 && mouseX <= contentX + 275 && mouseY >= startY + 40 && mouseY <= startY + 54) {
                     autoSprintEnabled = !autoSprintEnabled;
@@ -131,4 +126,4 @@ public class ClickGUI extends Screen {
     public boolean shouldPause() {
         return false;
     }
-}
+        }
