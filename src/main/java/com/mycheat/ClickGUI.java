@@ -24,7 +24,7 @@ public class ClickGUI extends Screen {
         super(Text.literal("Gravity GUI"));
     }
 
-    // ОБХОД БЛЮРА (не вызываем super.renderBackground)
+    // ОБХОД БЛЮРА
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
         // Просто легкое затемнение вместо размытия
@@ -64,7 +64,7 @@ public class ClickGUI extends Screen {
         // Заголовок
         context.drawText(this.textRenderer, tabs.get(selectedTab), contentX + 15, startY + 10, COLOR_TEXT, false);
         
-        // Исправленная линия (drawHorizontalLine)
+        // Исправленная линия (чтобы не было ошибки при сборке)
         context.drawHorizontalLine(contentX + 15, contentX + contentWidth - 15, startY + 25, 0xFF444444);
 
         // Контент вкладки Render
@@ -133,4 +133,4 @@ public class ClickGUI extends Screen {
     public boolean shouldPause() {
         return false;
     }
-            }
+                    }
