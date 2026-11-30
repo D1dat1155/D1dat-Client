@@ -15,11 +15,11 @@ public class MyCheatClient implements ClientModInitializer {
     public void onInitializeClient() {
         clickGUI = new ClickGUI();
         
-        // Открытие меню на Right Shift
+        // Меню открывается на английскую букву R
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.mycheat.open_menu",
                 InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                GLFW.GLFW_KEY_R,
                 "category.mycheat"
         ));
 
