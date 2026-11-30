@@ -3,11 +3,10 @@ package com.mycheat;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ClickGUI extends Screen {
-    // Цвета (Темный фон, оранжевый акцент как на скрине)
+    // Цвета (Темный фон, оранжевый акцент)
     private static final int COLOR_SIDEBAR = 0xEE1A1A1A; 
     private static final int COLOR_CONTENT = 0xEE252525; 
     private static final int COLOR_ACCENT = 0xFFFFA500;  
@@ -17,7 +16,7 @@ public class ClickGUI extends Screen {
     private int selectedTab = 0;
     private final List<String> tabs = List.of("Combat", "Movement", "Render", "Misc", "Player");
     
-    // Для примера добавим пару функций в вкладку Render
+    // Функции
     private boolean watermarkEnabled = true;
     private boolean espEnabled = false;
 
@@ -25,17 +24,15 @@ public class ClickGUI extends Screen {
         super(Text.literal("Gravity GUI"));
     }
 
-    // ЭТОТ МЕТОД УБИРАЕТ ВАНИЛЬНЫЙ БЛЮР
+    // ОБХОД БЛЮРА (не вызываем super.renderBackground)
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        // Мы не вызываем super.renderBackground(), поэтому блюра не будет.
-        // Просто рисуем легкое затемнение
+        // Просто легкое затемнение вместо размытия
         context.fill(0, 0, this.width, this.height, 0x60000000);
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        // 1. Рисуем фон (он уже не блюрится благодаря renderBackground)
         this.renderBackground(context, mouseX, mouseY, delta);
 
         int startX = this.width / 2 - 200;
@@ -44,13 +41,13 @@ public class ClickGUI extends Screen {
         int contentWidth = 300;
         int height = 250;
 
-        // 2. Левая панель (Сайдбар)
+        // Левая панель
         context.fill(startX, startY, startX + sidebarWidth, startY + height, COLOR_SIDEBAR);
         
-        // Название клиента
+        // Название
         context.drawText(this.textRenderer, "§lGravity", startX + 10, startY + 10, COLOR_ACCENT, false);
 
-        // Рисуем вкладки
+        // Вкладки
         int tabY = startY + 40;
         for (int i = 0; i < tabs.size(); i++) {
             boolean isSelected = (i == selectedTab);
@@ -60,16 +57,18 @@ public class ClickGUI extends Screen {
             tabY += 20;
         }
 
-        // 3. Правая панель (Контент)
+        // Правая панель
         int contentX = startX + sidebarWidth;
         context.fill(contentX, startY, contentX + contentWidth, startY + height, COLOR_CONTENT);
         
-        // Заголовок панели
+        // Заголовок
         context.drawText(this.textRenderer, tabs.get(selectedTab), contentX + 15, startY + 10, COLOR_TEXT, false);
-        context.drawLine(contentX + 15, startY + 25, contentX + contentWidth - 15, startY + 25, 0xFF444444);
+        
+        // Исправленная линия (drawHorizontalLine)
+        context.drawHorizontalLine(contentX + 15, contentX + contentWidth - 15, startY + 25, 0xFF444444);
 
-        // 4. Отрисовка контента для конкретной вкладки
-        if (selectedTab == 2) { // Вкладка "Render"
+        // Контент вкладки Render
+        if (selectedTab == 2) { 
             drawToggle(context, "Watermark", contentX + 15, startY + 40, watermarkEnabled);
             drawToggle(context, "ESP", contentX + 15, startY + 65, espEnabled);
         } else {
@@ -80,14 +79,13 @@ public class ClickGUI extends Screen {
         context.drawText(this.textRenderer, "x", contentX + contentWidth - 15, startY + 10, 0xFFFF5555, false);
     }
 
-    // Вспомогательный метод для рисования переключателей
     private void drawToggle(DrawContext context, String name, int x, int y, boolean enabled) {
         context.drawText(this.textRenderer, name, x, y + 4, COLOR_TEXT, false);
         
         int toggleX = x + 150;
         int bgColor = enabled ? COLOR_ACCENT : 0xFF444444;
         context.fill(toggleX, y, toggleX + 25, y + 12, bgColor);
-        // Кружочек переключателя
+        
         int circleX = enabled ? toggleX + 15 : toggleX + 2;
         context.fill(circleX, y + 2, circleX + 8, y + 10, COLOR_TEXT);
     }
@@ -110,20 +108,18 @@ public class ClickGUI extends Screen {
                 tabY += 20;
             }
 
-            // Клик по крестику (закрыть меню)
+            // Клик по крестику
             if (mouseX >= contentX + 285 && mouseX <= contentX + 300 && mouseY >= startY + 5 && mouseY <= startY + 20) {
                 this.close();
                 return true;
             }
 
-            // Клик по кнопкам в вкладке Render (для примера)
+            // Клик по переключателям
             if (selectedTab == 2) {
-                // Клик по Watermark
                 if (mouseX >= contentX + 165 && mouseX <= contentX + 190 && mouseY >= startY + 40 && mouseY <= startY + 52) {
                     watermarkEnabled = !watermarkEnabled;
                     return true;
                 }
-                // Клик по ESP
                 if (mouseX >= contentX + 165 && mouseX <= contentX + 190 && mouseY >= startY + 65 && mouseY <= startY + 77) {
                     espEnabled = !espEnabled;
                     return true;
@@ -137,4 +133,4 @@ public class ClickGUI extends Screen {
     public boolean shouldPause() {
         return false;
     }
-                         }
+            }
