@@ -17,7 +17,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.client.render.ShapeRenderer; // <-- Важный импорт
+import net.minecraft.client.renderer.ShapeRenderer; // ИСПРАВЛЕННЫЙ ИМПОРТ ДЛЯ 1.21.1
 import org.lwjgl.glfw.GLFW;
 
 public class MyCheatClient implements ClientModInitializer {
@@ -28,6 +28,7 @@ public class MyCheatClient implements ClientModInitializer {
     public void onInitializeClient() {
         clickGUI = new ClickGUI();
 
+        // Меню на Правый Шифт
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.mycheat.open_menu",
                 InputUtil.Type.KEYSYM,
@@ -35,13 +36,14 @@ public class MyCheatClient implements ClientModInitializer {
                 "MyCheat"
         ));
 
+        // Приветствие в чате
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             if (client.player != null) {
                 client.player.sendMessage(Text.literal("§a[MyCheat] Загружен! /menu для открытия."), false);
             }
         });
 
-        // --- ОТРИСОВКА BOX ESP (ИСПРАВЛЕНО) ---
+        // --- ОТРИСОВКА BOX ESP ---
         WorldRenderEvents.AFTER_ENTITIES.register(context -> {
             if (!ClickGUI.espEnabled) return;
             
@@ -60,7 +62,6 @@ public class MyCheatClient implements ClientModInitializer {
             for (Entity entity : client.world.getEntities()) {
                 if (entity instanceof PlayerEntity && entity != client.player && entity.isAlive()) {
                     Box box = entity.getBoundingBox().expand(0.1);
-                    // Используем встроенный метод игры — он надежный и не крашит
                     ShapeRenderer.renderLineBox(matrices, vertexConsumer, box, 1.0f, 0.0f, 0.0f, 1.0f);
                 }
             }
@@ -68,12 +69,12 @@ public class MyCheatClient implements ClientModInitializer {
             immediate.draw();
         });
 
+        // Логика каждый тик (Автоспринт и открытие меню)
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (openMenuKey.wasPressed() && client.currentScreen == null) {
                 client.setScreen(clickGUI);
             }
 
-            // Автоспринт
             if (ClickGUI.autoSprintEnabled && client.player != null) {
                 if (client.options.forwardKey.isPressed() && !client.player.isSneaking() && client.player.getHungerManager().getFoodLevel() > 6) {
                     client.player.setSprinting(true);
@@ -81,4 +82,4 @@ public class MyCheatClient implements ClientModInitializer {
             }
         });
     }
-}
+                                                }
