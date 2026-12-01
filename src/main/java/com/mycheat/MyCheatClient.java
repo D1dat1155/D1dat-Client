@@ -10,6 +10,7 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.VertexRendering; // <-- ПРАВИЛЬНЫЙ ИМПОРТ (Yarn)
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
@@ -17,7 +18,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.client.render.VertexRendering; // <-- ПРАВИЛЬНЫЙ ИМПОРТ ДЛЯ 1.21.1
 import org.lwjgl.glfw.GLFW;
 
 public class MyCheatClient implements ClientModInitializer {
@@ -59,7 +59,6 @@ public class MyCheatClient implements ClientModInitializer {
             for (Entity entity : client.world.getEntities()) {
                 if (entity instanceof PlayerEntity && entity != client.player && entity.isAlive()) {
                     Box box = entity.getBoundingBox().expand(0.1);
-                    // Используем VertexRendering - он 100% есть в 1.21.1
                     VertexRendering.drawBox(matrices, vertexConsumer, box, 1.0f, 0.0f, 0.0f, 1.0f);
                 }
             }
