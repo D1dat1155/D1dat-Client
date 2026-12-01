@@ -39,6 +39,10 @@ java {
 }
 
 jar {
+    from("src/main/resources") {
+        include "fabric.mod.json"
+    }
+    from("src/main/java")
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
