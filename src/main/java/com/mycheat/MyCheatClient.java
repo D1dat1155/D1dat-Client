@@ -10,7 +10,7 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.render.VertexRendering; // Правильный импорт для 1.21.1
+import net.minecraft.client.render.VertexRendering; // Правильный пакет для 1.21.1 Yarn
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
@@ -41,7 +41,6 @@ public class MyCheatClient implements ClientModInitializer {
             }
         });
 
-        // --- ОТРИСОВКА BOX ESP (ФИНАЛЬНАЯ ВЕРСИЯ) ---
         WorldRenderEvents.AFTER_ENTITIES.register(context -> {
             if (!ClickGUI.espEnabled) return;
             
@@ -60,7 +59,6 @@ public class MyCheatClient implements ClientModInitializer {
             for (Entity entity : client.world.getEntities()) {
                 if (entity instanceof PlayerEntity && entity != client.player && entity.isAlive()) {
                     Box box = entity.getBoundingBox().expand(0.1);
-                    // Используем VertexRendering.drawBox — он точно есть в 1.21.1
                     VertexRendering.drawBox(matrices, vertexConsumer, box, 1.0f, 0.0f, 0.0f, 1.0f);
                 }
             }
